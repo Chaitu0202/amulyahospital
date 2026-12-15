@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Fraunces", "Noto Sans Telugu", Georgia, serif;
+  --font-heading: "Outfit", "Noto Sans Telugu", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
 
   --color-clinical-teal: #0F3D3E;
@@ -24,8 +24,8 @@
     scroll-padding-top: 96px;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: var(--font-serif);
+  .font-heading {
+    font-family: var(--font-heading);
     text-wrap: balance;
   }
 }

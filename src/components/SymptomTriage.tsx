@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, ClipboardList, PhoneCall } from 'lucide-react';
+import {
+  Search,
+  Stethoscope,
+  Clock,
+  ArrowRight,
+  PhoneCall,
+  Sparkles,
+} from 'lucide-react';
 import {
   DOCTORS,
   DepartmentId,
@@ -25,6 +32,17 @@ export const SymptomTriage: React.FC<SymptomTriageProps> = ({
 }) => {
   const t = UI_TRANSLATIONS[language];
   const [selectedId, setSelectedId] = useState<string>(SYMPTOM_TRIAGE[0].id);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredItems = SYMPTOM_TRIAGE.filter((item) => {
+    if (!searchTerm.trim()) return true;
+    const q = searchTerm.toLowerCase();
+    return (
+      item.pillLabel.toLowerCase().includes(q) ||
+      item.tags.some((tag) => tag.toLowerCase().includes(q)) ||
+      item.conditions.some((c) => c.toLowerCase().includes(q))
+    );
+  });
 
   const activeTriage =
     SYMPTOM_TRIAGE.find((item) => item.id === selectedId) || SYMPTOM_TRIAGE[0];
@@ -32,96 +50,103 @@ export const SymptomTriage: React.FC<SymptomTriageProps> = ({
     DOCTORS.find((doc) => doc.id === activeTriage.doctorId) || DOCTORS[0];
 
   return (
-    <section className="py-14 sm:py-20 bg-[#FAF9F6] border-t clinical-divider">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-8">
-          <p className="text-sm font-medium text-[#D95D39] mb-2">{t.triageKicker}</p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A2421] leading-tight mb-3">
-            {t.triageTitle}
+    <section
+      id="symptom-triage"
+      className="py-16 sm:py-20 bg-white border-y border-[#0F3D3E]/12"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered 4S Header + Search Input */}
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EBF3F0] text-[#0F3D3E] text-xs font-bold uppercase tracking-wider mb-3">
+            <Stethoscope className="w-4 h-4 text-[#D95D39]" />
+            <span>{t.careFinderBadge}</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A2421] font-heading">
+            {t.careFinderTitle}
           </h2>
-          <p className="text-[16px] text-[#52605C] leading-relaxed">{t.triageSubtitle}</p>
+          <p className="mt-3 text-base text-[#52605C]">{t.careFinderSubtitle}</p>
+
+          <div className="mt-6 relative max-w-md mx-auto">
+            <Search className="w-5 h-5 text-[#52605C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search symptoms (e.g., kidney stone, PCOS, knee pain)..."
+              className="w-full pl-11 pr-4 py-3 rounded-full bg-[#FAF9F6] border border-[#0F3D3E]/18 text-sm text-[#1A2421] focus:outline-none focus:ring-2 focus:ring-[#0F3D3E]"
+            />
+          </div>
         </div>
 
-        {/* 4-Pill Interactive Selector */}
-        <div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 p-2 bg-[#EBF3F0] rounded-2xl mb-8"
-          role="tablist"
-          aria-label="Symptom selector"
-        >
-          {SYMPTOM_TRIAGE.map((item) => {
-            const isActive = item.id === activeTriage.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setSelectedId(item.id)}
-                className={`px-4 py-3 rounded-xl text-sm font-semibold text-left transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-[#0F3D3E] text-white shadow-xs'
-                    : 'bg-transparent text-[#1A2421] hover:bg-white/70'
-                }`}
-              >
-                {language === 'te' ? item.pillLabelTe : item.pillLabel}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Dynamic Guidance Panel */}
-        <div className="bg-white rounded-2xl clinical-border p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <p className="text-xs font-semibold text-[#0F3D3E] mb-1">
-                {activeTriage.urgencyNote}
-              </p>
-              <h3 className="font-serif text-2xl font-semibold text-[#1A2421]">
-                {language === 'te' ? activeTriage.pillLabelTe : activeTriage.pillLabel}
-              </h3>
+        {/* Exact 4S 12-Column Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left 6 Columns: Clickable Symptom Cards */}
+          <div className="lg:col-span-6 space-y-2.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#52605C] mb-2 px-1">
+              Select Primary Symptom or Health Concern
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t clinical-divider">
-              <div>
-                <h4 className="text-xs font-semibold text-[#52605C] uppercase tracking-wider mb-3">
-                  Common Conditions Treated
-                </h4>
-                <ul className="space-y-2.5">
-                  {activeTriage.conditions.map((cond) => (
-                    <li
-                      key={cond}
-                      className="flex items-start gap-2.5 text-sm text-[#1A2421] leading-snug"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-0.5" />
-                      <span>{cond}</span>
-                    </li>
-                  ))}
-                </ul>
+            {filteredItems.length === 0 ? (
+              <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-[#0F3D3E]/12 text-sm text-[#52605C]">
+                No matching symptom found. Please clear search or call our 24/7 helpline at{' '}
+                <strong className="text-[#0F3D3E]">{HOSPITAL_INFO.landline}</strong>.
               </div>
-
-              <div>
-                <h4 className="text-xs font-semibold text-[#52605C] uppercase tracking-wider mb-3">
-                  Recommended Evaluation
-                </h4>
-                <ul className="space-y-2.5">
-                  {activeTriage.recommendedTests.map((test) => (
-                    <li
-                      key={test}
-                      className="flex items-start gap-2.5 text-sm text-[#1A2421] leading-snug"
-                    >
-                      <ClipboardList className="w-4 h-4 text-[#D95D39] shrink-0 mt-0.5" />
-                      <span>{test}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            ) : (
+              filteredItems.map((item) => {
+                const isSelected = item.id === activeTriage.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedId(item.id)}
+                    className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#0F3D3E] text-white border-[#0F3D3E] shadow-md'
+                        : 'bg-[#FAF9F6] text-[#1A2421] border-[#0F3D3E]/12 hover:bg-[#EBF3F0]'
+                    }`}
+                  >
+                    <div className="font-bold text-sm sm:text-base flex items-center justify-between gap-2">
+                      <span>{language === 'te' ? item.pillLabelTe : item.pillLabel}</span>
+                      <ArrowRight
+                        className={`w-4 h-4 shrink-0 ${
+                          isSelected ? 'text-[#F59E85]' : 'text-[#52605C]'
+                        }`}
+                      />
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                            isSelected
+                              ? 'bg-white/15 text-white'
+                              : 'bg-white text-[#52605C] border border-[#0F3D3E]/10'
+                          }`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                );
+              })
+            )}
           </div>
 
-          {/* Matching Amulya Doctor Card */}
-          <div className="lg:col-span-5 bg-[#FAF9F6] rounded-2xl clinical-border p-5 sm:p-6 flex flex-col justify-between gap-5">
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-24 rounded-xl overflow-hidden clinical-border bg-[#EBF3F0] shrink-0">
+          {/* Right 6 Columns: Recommended Department + Doctor Profile Card */}
+          <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-[#0F3D3E]/15 shadow-lg">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#0F3D3E]/12">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#D95D39] flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Recommended Department</span>
+              </div>
+              <span className="text-xs font-semibold text-[#0F3D3E]">
+                {activeTriage.urgencyNote}
+              </span>
+            </div>
+
+            <div className="bg-[#FAF9F6] rounded-2xl p-4 sm:p-5 border border-[#0F3D3E]/12 mb-5 flex flex-col sm:flex-row items-center sm:items-start gap-4">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-[#0F3D3E]/25 shadow-sm shrink-0 bg-[#EBF3F0]">
                 <ResilientImage
                   src={resolveMediaUrl(matchedDoctor.imageKey, mediaOverrides)}
                   fallbackSrc={resolveMediaUrl(matchedDoctor.fallbackImageKey, mediaOverrides)}
@@ -130,22 +155,49 @@ export const SymptomTriage: React.FC<SymptomTriageProps> = ({
                   fallbackTitle={matchedDoctor.name}
                 />
               </div>
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-[#D95D39]">Recommended Specialist</p>
-                <h4 className="font-serif text-xl font-semibold text-[#1A2421] mt-0.5">
+              <div className="space-y-1.5 text-center sm:text-left flex-1">
+                <div className="text-xs font-bold text-[#D95D39] uppercase tracking-wide">
+                  {matchedDoctor.role}
+                </div>
+                <h3 className="text-lg font-bold text-[#1A2421] font-heading">
                   {language === 'te' ? matchedDoctor.nameTe : matchedDoctor.name}
-                </h4>
-                <p className="text-xs text-[#52605C] mt-1 leading-snug">
-                  {matchedDoctor.role} · {matchedDoctor.qualifications}
-                </p>
+                </h3>
+                <div className="text-xs font-semibold text-[#0F3D3E]">
+                  {matchedDoctor.qualifications}
+                </div>
+                <div className="pt-1.5 flex items-center justify-center sm:justify-start gap-1.5 text-xs text-[#52605C] tabular-nums">
+                  <Clock className="w-3.5 h-3.5 text-[#0F3D3E]" />
+                  <span>{matchedDoctor.opHours}</span>
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2.5">
+            <div className="mb-5 space-y-2.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#52605C]">
+                Key Treatments &amp; Recommended Diagnostics:
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {activeTriage.conditions.map((cond) => (
+                  <div
+                    key={cond}
+                    className="flex items-start gap-2 text-xs text-[#1A2421] bg-[#FAF9F6] p-2.5 rounded-xl border border-[#0F3D3E]/10"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#D95D39] shrink-0 mt-1.5" />
+                    <span>{cond}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="text-xs text-[#52605C] pt-1">
+                <strong className="text-[#0F3D3E]">Suggested Tests:</strong>{' '}
+                {activeTriage.recommendedTests.join(' · ')}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
               <button
                 type="button"
                 onClick={() => onConsultDoctor(activeTriage.departmentId, matchedDoctor.id)}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="flex-1 bg-[#D95D39] hover:bg-[#C24E2B] text-white font-bold py-3.5 px-5 rounded-full text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
               >
                 <span>{activeTriage.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -154,10 +206,10 @@ export const SymptomTriage: React.FC<SymptomTriageProps> = ({
               {activeTriage.departmentId === 'trauma' && (
                 <a
                   href={HOSPITAL_INFO.landlineHref}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#DC2626] hover:bg-red-700 text-white text-sm font-semibold transition-colors tabular-nums"
+                  className="bg-[#DC2626] hover:bg-red-700 text-white font-bold py-3.5 px-5 rounded-full text-sm flex items-center justify-center gap-2 shadow-md tabular-nums"
                 >
                   <PhoneCall className="w-4 h-4" />
-                  <span>Call Now</span>
+                  <span>{HOSPITAL_INFO.landline}</span>
                 </a>
               )}
             </div>

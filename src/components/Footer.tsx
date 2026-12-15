@@ -1,14 +1,14 @@
 import React from 'react';
 import {
+  Activity,
   CalendarCheck,
-  Clock,
   Image as ImageIcon,
-  Mail,
-  MapPin,
   MessageCircle,
   PhoneCall,
 } from 'lucide-react';
 import {
+  DEPARTMENTS,
+  DOCTORS,
   HOSPITAL_INFO,
   MediaAssetKey,
   resolveMediaUrl,
@@ -28,135 +28,123 @@ export const Footer: React.FC<FooterProps> = ({
 }) => {
   return (
     <>
-      <footer className="bg-[#0F3D3E] text-white pt-14 pb-24 lg:pb-12 border-t border-white/10">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
-            {/* Brand & Address */}
-            <div className="lg:col-span-4 space-y-4">
-              <div className="inline-block bg-white rounded-xl px-3.5 py-2">
-                <HospitalLogo
-                  src={resolveMediaUrl('logo', mediaOverrides)}
-                  className="h-9 w-auto object-contain"
-                />
+      <footer className="bg-[#0A2B2C] text-white/75 text-xs border-t border-white/10 pb-16 lg:pb-0">
+        {/* Exact 4S Crimson 24/7 Emergency Strip */}
+        <div className="bg-[#DC2626] border-b border-red-500 py-4 px-4">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-white text-[#DC2626] flex items-center justify-center shrink-0 shadow-md">
+                <Activity className="w-5 h-5 animate-pulse" />
               </div>
-              <p className="text-sm text-white/80 leading-relaxed">
-                Premier multispeciality healthcare center in Eluru delivering specialized care in
-                Orthopedics &amp; Trauma, Urology &amp; Andrology, and Gynecology, Maternity &amp;
-                Fertility.
-              </p>
-              <div className="flex items-start gap-2.5 text-sm text-white/90">
-                <MapPin className="w-4 h-4 text-[#F59E85] shrink-0 mt-1" />
-                <span>{HOSPITAL_INFO.addressFull}</span>
+              <div className="text-white">
+                <p className="font-bold text-sm font-heading">
+                  24/7 Trauma, Surgical &amp; Maternity Emergency Bay
+                </p>
+                <p className="text-xs text-white/90">
+                  {HOSPITAL_INFO.opTimings} ({HOSPITAL_INFO.afternoonBreak}) · Emergency Open 24/7
+                </p>
               </div>
             </div>
 
-            {/* OP Timings & Contacts */}
-            <div className="lg:col-span-4 space-y-3.5 text-sm">
-              <h3 className="font-serif text-lg font-semibold text-white">
-                OP Timings &amp; Helplines
-              </h3>
-              <div className="flex items-start gap-2.5 text-white/85 tabular-nums">
-                <Clock className="w-4 h-4 text-[#F59E85] shrink-0 mt-0.5" />
-                <div>
-                  <p>{HOSPITAL_INFO.opTimings}</p>
-                  <p className="text-white/70 text-xs mt-0.5">{HOSPITAL_INFO.afternoonBreak}</p>
-                  <p className="text-emerald-300 font-medium text-xs mt-1">
-                    {HOSPITAL_INFO.emergencyNote}
-                  </p>
-                </div>
-              </div>
+            <div className="flex items-center gap-2.5 shrink-0">
+              <a
+                href={HOSPITAL_INFO.landlineHref}
+                className="px-4 py-2.5 rounded-full bg-white text-[#DC2626] font-bold text-xs shadow-sm hover:bg-red-50 transition-colors tabular-nums"
+              >
+                Call {HOSPITAL_INFO.landline}
+              </a>
+              <button
+                type="button"
+                onClick={onOpenBooking}
+                className="px-4 py-2.5 rounded-full bg-[#0F3D3E] text-white font-bold text-xs shadow-sm hover:bg-[#0A2B2C] transition-colors cursor-pointer"
+              >
+                Book OPD Online
+              </button>
+            </div>
+          </div>
+        </div>
 
-              <div className="flex items-center gap-2.5 tabular-nums">
-                <PhoneCall className="w-4 h-4 text-[#F59E85] shrink-0" />
-                <a
-                  href={HOSPITAL_INFO.landlineHref}
-                  className="text-white hover:underline font-medium"
-                >
-                  Landline / 24x7 Trauma: {HOSPITAL_INFO.landline}
+        {/* Main Footer Columns */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="space-y-4">
+            <div className="inline-block bg-white rounded-xl px-3 py-1.5">
+              <HospitalLogo
+                src={resolveMediaUrl('logo', mediaOverrides)}
+                className="h-9 w-auto object-contain"
+              />
+            </div>
+            <p className="leading-relaxed text-white/80">
+              {HOSPITAL_INFO.addressFull}
+            </p>
+            <p className="text-amber-200 font-semibold">
+              Official Portal: amulyahospitals.com
+            </p>
+          </div>
+
+          <div className="space-y-2.5">
+            <h4 className="text-white font-bold text-sm font-heading">Medical Specialties</h4>
+            <ul className="space-y-1.5">
+              {DEPARTMENTS.map((d) => (
+                <li key={d.id}>
+                  <a href="#specialties" className="hover:text-white transition-colors">
+                    {d.title}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="#outstation" className="hover:text-white transition-colors">
+                  Outstation Fast-Track Care
                 </a>
-              </div>
+              </li>
+            </ul>
+          </div>
 
-              <div className="flex items-center gap-2.5 tabular-nums">
-                <MessageCircle className="w-4 h-4 text-emerald-300 shrink-0" />
+          <div className="space-y-2.5">
+            <h4 className="text-white font-bold text-sm font-heading">Esteemed Specialists</h4>
+            <ul className="space-y-1.5">
+              {DOCTORS.map((doc) => (
+                <li key={doc.id}>
+                  <a href="#doctors" className="hover:text-white transition-colors">
+                    {doc.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-2.5">
+            <h4 className="text-white font-bold text-sm font-heading">Contact Desk</h4>
+            <ul className="space-y-1.5 tabular-nums">
+              <li>
+                24/7 Emergency:{' '}
+                <a href={HOSPITAL_INFO.landlineHref} className="text-white font-bold hover:underline">
+                  {HOSPITAL_INFO.landline}
+                </a>
+              </li>
+              <li>
+                WhatsApp Desk:{' '}
                 <a
                   href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white hover:underline font-medium"
+                  className="text-emerald-300 font-bold hover:underline"
                 >
-                  WhatsApp Booking: {HOSPITAL_INFO.whatsappDisplay}
+                  {HOSPITAL_INFO.whatsappDisplay}
                 </a>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-[#F59E85] shrink-0 mt-0.5" />
-                <div className="text-white/85">
-                  <a
-                    href={`mailto:${HOSPITAL_INFO.emailPrimary}`}
-                    className="block hover:text-white"
-                  >
-                    {HOSPITAL_INFO.emailPrimary}
-                  </a>
-                  <a
-                    href={`mailto:${HOSPITAL_INFO.emailSecondary}`}
-                    className="block text-xs text-white/70 hover:text-white mt-0.5"
-                  >
-                    {HOSPITAL_INFO.emailSecondary}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Links & Location Card */}
-            <div className="lg:col-span-4 space-y-4">
-              <h3 className="font-serif text-lg font-semibold text-white">
-                Quick Links &amp; Directions
-              </h3>
-              <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-white/80">
-                <a href="#legacy" className="hover:text-white">
-                  About Legacy
-                </a>
-                <a href="#specialties" className="hover:text-white">
-                  Centers of Excellence
-                </a>
-                <a href="#doctors" className="hover:text-white">
-                  Our Doctors
-                </a>
-                <a href="#outstation" className="hover:text-white">
-                  Outstation Care
-                </a>
-                <a href="#stories" className="hover:text-white">
-                  Patient Stories
-                </a>
-                <button
-                  type="button"
-                  onClick={onOpenBooking}
-                  className="text-left text-[#F59E85] hover:text-white font-medium cursor-pointer"
-                >
-                  Book OP Slot
-                </button>
-              </div>
-
-              <a
-                href={HOSPITAL_INFO.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block p-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors"
-              >
-                <p className="text-xs font-semibold text-[#F59E85]">Open in Google Maps</p>
-                <p className="text-sm font-medium text-white mt-0.5">
-                  Amulya Hospital · Rama Mahal Centre, Eluru
-                </p>
-              </a>
-            </div>
+              </li>
+              <li>Email: {HOSPITAL_INFO.emailPrimary}</li>
+              <li>Secondary: {HOSPITAL_INFO.emailSecondary}</li>
+            </ul>
           </div>
+        </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
+        <div className="border-t border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p>© {new Date().getFullYear()} Amulya Hospital, Eluru. All rights reserved.</p>
             <button
               type="button"
               onClick={onOpenMediaManager}
-              className="inline-flex items-center gap-1.5 text-white/75 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-white/75 hover:text-white cursor-pointer"
             >
               <ImageIcon className="w-3.5 h-3.5" />
               <span>Manage Media URLs</span>
@@ -165,12 +153,12 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
       </footer>
 
-      {/* Mobile-Only Sticky Bottom Action Bar (compact to respect <=15% mobile sticky cap) */}
+      {/* Mobile Sticky Action Bar */}
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#0F3D3E]/15 px-3 py-2 grid grid-cols-3 gap-2">
         <button
           type="button"
           onClick={onOpenBooking}
-          className="py-2 px-2 rounded-xl bg-[#D95D39] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+          className="py-2 px-2 rounded-full bg-[#D95D39] text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
         >
           <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
           <span>Book OP</span>
@@ -180,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({
           href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-2 px-2 rounded-xl bg-[#0F3D3E] text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap"
+          className="py-2 px-2 rounded-full bg-[#0F3D3E] text-white text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
           <MessageCircle className="w-3.5 h-3.5 shrink-0" />
           <span>WhatsApp</span>
@@ -188,7 +176,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         <a
           href={HOSPITAL_INFO.landlineHref}
-          className="py-2 px-2 rounded-xl bg-[#DC2626] text-white text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap"
+          className="py-2 px-2 rounded-full bg-[#DC2626] text-white text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap"
         >
           <PhoneCall className="w-3.5 h-3.5 shrink-0" />
           <span>Emergency</span>

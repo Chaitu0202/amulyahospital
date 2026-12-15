@@ -1,6 +1,11 @@
-import React from 'react';
-import { Quote } from 'lucide-react';
-import { Language, PATIENT_REVIEWS, UI_TRANSLATIONS } from '../data/hospitalData';
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, MapPin, ShieldCheck, Star } from 'lucide-react';
+import {
+  INSURANCE_PARTNERS,
+  Language,
+  PATIENT_REVIEWS,
+  UI_TRANSLATIONS,
+} from '../data/hospitalData';
 
 interface TestimonialsSectionProps {
   language: Language;
@@ -8,43 +13,148 @@ interface TestimonialsSectionProps {
 
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ language }) => {
   const t = UI_TRANSLATIONS[language];
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const prevReview = () =>
+    setActiveIdx((prev) => (prev - 1 + PATIENT_REVIEWS.length) % PATIENT_REVIEWS.length);
+  const nextReview = () => setActiveIdx((prev) => (prev + 1) % PATIENT_REVIEWS.length);
+
+  const featured = PATIENT_REVIEWS[activeIdx];
 
   return (
-    <section id="stories" className="py-14 sm:py-20 bg-[#FAF9F6] border-t clinical-divider">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-10">
-          <p className="text-sm font-medium text-[#D95D39] mb-2">{t.storiesKicker}</p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A2421] leading-tight">
+    <section
+      id="testimonials"
+      className="py-16 sm:py-24 bg-white border-t border-[#0F3D3E]/12"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Exact 4S Centered Header */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EBF3F0] text-[#0F3D3E] text-xs font-bold uppercase tracking-wider mb-3">
+            <Star className="w-4 h-4 fill-[#D95D39] text-[#D95D39]" />
+            <span>{t.storiesBadge}</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A2421] font-heading">
             {t.storiesTitle}
           </h2>
+          <p className="mt-3 text-base text-[#52605C]">{t.storiesSubtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PATIENT_REVIEWS.map((review) => (
-            <article
-              key={review.id}
-              className="bg-white rounded-2xl clinical-border p-6 sm:p-7 flex flex-col justify-between gap-5"
-            >
+        {/* Exact 4S Featured Review Carousel Box */}
+        <div className="bg-[#FAF9F6] rounded-3xl p-6 sm:p-10 border border-[#0F3D3E]/15 shadow-sm mb-10">
+          <div className="space-y-6">
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star
+                  key={i}
+                  className="w-4 h-4 fill-[#D95D39] text-[#D95D39]"
+                  aria-hidden="true"
+                />
+              ))}
+              <span className="ml-2 text-xs font-bold text-[#1A2421]">
+                Verified Patient Experience
+              </span>
+            </div>
+
+            <blockquote className="text-base sm:text-xl font-medium leading-relaxed text-[#1A2421] italic">
+              “{featured.quote}”
+            </blockquote>
+
+            <div className="pt-4 border-t border-[#0F3D3E]/12 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <Quote className="w-6 h-6 text-[#D95D39]/70 mb-4" aria-hidden="true" />
-                <blockquote className="text-[16px] leading-[1.65] text-[#1A2421]">
-                  “{review.quote}”
-                </blockquote>
+                <div className="font-bold text-base sm:text-lg text-[#1A2421] font-heading">
+                  {featured.patientName}
+                </div>
+                <div className="flex items-center gap-2 text-xs text-[#52605C] mt-0.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#0F3D3E]" />
+                  <span>{featured.location}</span>
+                  <span>•</span>
+                  <span className="text-[#0F3D3E] font-semibold">{featured.department}</span>
+                </div>
+                <div className="text-xs text-[#52605C] mt-1">
+                  Consulted:{' '}
+                  <span className="text-[#1A2421] font-bold">{featured.doctorName}</span>
+                </div>
               </div>
 
-              <div className="pt-4 border-t clinical-divider flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div>
-                  <p className="font-serif text-base font-semibold text-[#1A2421]">
-                    {review.patientName}
-                  </p>
-                  <p className="text-[#52605C]">
-                    {review.department} · {review.location}
-                  </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={prevReview}
+                  className="p-3 rounded-full bg-white hover:bg-[#0F3D3E] hover:text-white text-[#1A2421] transition-all border border-[#0F3D3E]/15 shadow-sm cursor-pointer"
+                  aria-label="Previous review"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextReview}
+                  className="p-3 rounded-full bg-white hover:bg-[#0F3D3E] hover:text-white text-[#1A2421] transition-all border border-[#0F3D3E]/15 shadow-sm cursor-pointer"
+                  aria-label="Next review"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Verified Reviews 4-Card Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+          {PATIENT_REVIEWS.map((review, idx) => (
+            <article
+              key={review.id}
+              onClick={() => setActiveIdx(idx)}
+              className={`bg-white rounded-3xl p-5 border transition-all flex flex-col justify-between space-y-4 cursor-pointer ${
+                idx === activeIdx
+                  ? 'border-[#0F3D3E] shadow-md'
+                  : 'border-[#0F3D3E]/12 shadow-xs hover:shadow-md'
+              }`}
+            >
+              <div className="space-y-3">
+                <div className="flex items-center gap-0.5">
+                  {[...Array(5)].map((_, s) => (
+                    <Star
+                      key={s}
+                      className="w-3.5 h-3.5 fill-[#D95D39] text-[#D95D39]"
+                      aria-hidden="true"
+                    />
+                  ))}
                 </div>
-                <span className="font-medium text-[#0F3D3E]">{review.doctorName}</span>
+                <p className="text-xs sm:text-sm text-[#1A2421] leading-relaxed">
+                  “{review.quote}”
+                </p>
+              </div>
+              <div className="pt-3 border-t border-[#0F3D3E]/10 text-xs">
+                <div className="font-bold text-[#1A2421] font-heading">{review.patientName}</div>
+                <div className="text-[#0F3D3E] font-semibold mt-0.5">{review.doctorName}</div>
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Exact 4S Insurance & Cashless Strip */}
+        <div className="bg-[#EBF3F0]/65 rounded-3xl p-6 sm:p-8 border border-[#0F3D3E]/15 text-center">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F3D3E] mb-2">
+            <ShieldCheck className="w-4 h-4 text-[#D95D39]" />
+            <span>Insurance &amp; Cashless Facility</span>
+          </div>
+          <h3 className="text-xl sm:text-2xl font-bold text-[#1A2421] font-heading">
+            Major Health Insurance, Aarogyasri &amp; EHS Supported
+          </h3>
+          <p className="text-xs sm:text-sm text-[#52605C] max-w-2xl mx-auto mt-2 mb-6">
+            Cashless pre-authorization and transparent billing guidance at our dedicated Reception
+            &amp; Insurance Desk.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {INSURANCE_PARTNERS.map((partner) => (
+              <div
+                key={partner}
+                className="bg-white p-3.5 rounded-2xl border border-[#0F3D3E]/12 shadow-2xs flex items-center justify-center text-xs font-bold text-[#1A2421] text-center"
+              >
+                {partner}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

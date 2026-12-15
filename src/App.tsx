@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   DepartmentId,
   Language,
@@ -7,65 +7,36 @@ import {
   saveMediaOverrides,
 } from './data/hospitalData';
 import { Navbar } from './components/Navbar';
-import { BookingDraft, HeroSection } from './components/HeroSection';
-import { LegacySection } from './components/LegacySection';
+import { HeroSection } from './components/HeroSection';
 import { SymptomTriage } from './components/SymptomTriage';
 import { CentersOfExcellence } from './components/CentersOfExcellence';
 import { DoctorsSection } from './components/DoctorsSection';
+import { FacilitiesSection } from './components/FacilitiesSection';
 import { OutstationCare } from './components/OutstationCare';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { ContactSection } from './components/ContactSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
-import { OpTokenModal } from './components/OpTokenModal';
+import { OpBookingModal } from './components/OpBookingModal';
 import { MediaManagerModal } from './components/MediaManagerModal';
-
-function createTokenCode(dept: DepartmentId): string {
-  const prefixes: Record<DepartmentId, string> = {
-    urology: 'URO',
-    gynecology: 'GYN',
-    orthopedics: 'ORT',
-    trauma: 'TRM',
-  };
-  const seq = Math.floor(101 + (Date.now() % 890));
-  return `AH-${prefixes[dept]}-${seq}`;
-}
 
 export default function App() {
   const [language, setLanguage] = useState<Language>('en');
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [selectedDepartment, setSelectedDepartment] = useState<DepartmentId>('urology');
   const [selectedDoctorId, setSelectedDoctorId] = useState<string>('sree-harsha');
   const [outstationTown, setOutstationTown] = useState<string | undefined>(undefined);
-
-  const [generatedBooking, setGeneratedBooking] = useState<BookingDraft | null>(null);
-  const [tokenCode, setTokenCode] = useState<string>('AH-URO-108');
 
   const [mediaOverrides, setMediaOverrides] = useState<Partial<Record<MediaAssetKey, string>>>(
     () => getMediaOverrides()
   );
   const [mediaModalOpen, setMediaModalOpen] = useState(false);
 
-  const bookingInputRef = useRef<HTMLInputElement | null>(null);
-
-  const scrollToBooking = () => {
-    const el = document.getElementById('quick-booking-card');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
-  const handleTargetedBooking = (deptId: DepartmentId, docId: string) => {
-    setSelectedDepartment(deptId);
-    setSelectedDoctorId(docId);
-    scrollToBooking();
-  };
-
-  const handleOutstationBooking = (townName: string) => {
-    setOutstationTown(townName);
-    scrollToBooking();
-  };
-
-  const handleGenerateToken = (draft: BookingDraft) => {
-    setTokenCode(createTokenCode(draft.departmentId));
-    setGeneratedBooking(draft);
+  const openBooking = (deptId?: DepartmentId, docId?: string, town?: string) => {
+    if (deptId) setSelectedDepartment(deptId);
+    if (docId) setSelectedDoctorId(docId);
+    setOutstationTown(town);
+    setBookingModalOpen(true);
   };
 
   const handleUpdateMediaOverrides = (next: Partial<Record<MediaAssetKey, string>>) => {
@@ -78,7 +49,7 @@ export default function App() {
       <Navbar
         language={language}
         onToggleLanguage={setLanguage}
-        onOpenBooking={scrollToBooking}
+        onOpenBooking={() => openBooking()}
         mediaOverrides={mediaOverrides}
       />
 
@@ -86,53 +57,56 @@ export default function App() {
         <HeroSection
           language={language}
           mediaOverrides={mediaOverrides}
-          selectedDepartment={selectedDepartment}
-          selectedDoctorId={selectedDoctorId}
-          preselectedTown={outstationTown}
-          onSelectDepartment={setSelectedDepartment}
-          onSelectDoctor={setSelectedDoctorId}
-          onGenerateToken={handleGenerateToken}
-          bookingInputRef={bookingInputRef}
+          onOpenBooking={(deptId, docId) => openBooking(deptId, docId)}
         />
-
-        <LegacySection language={language} />
 
         <SymptomTriage
           language={language}
           mediaOverrides={mediaOverrides}
-          onConsultDoctor={handleTargetedBooking}
+          onConsultDoctor={(deptId, docId) => openBooking(deptId, docId)}
         />
 
         <CentersOfExcellence
           language={language}
           mediaOverrides={mediaOverrides}
-          onBookDepartment={handleTargetedBooking}
+          onBookDepartment={(deptId, docId) => openBooking(deptId, docId)}
         />
 
         <DoctorsSection
           language={language}
           mediaOverrides={mediaOverrides}
-          onBookDoctor={handleTargetedBooking}
+          onBookDoctor={(deptId, docId) => openBooking(deptId, docId)}
+        />
+
+        <FacilitiesSection
+          language={language}
+          mediaOverrides={mediaOverrides}
         />
 
         <OutstationCare
           language={language}
-          onReserveOutstationSlot={handleOutstationBooking}
+          onReserveOutstationSlot={(townName) => openBooking('orthopedics', 'chenchaiah', townName)}
         />
 
         <TestimonialsSection language={language} />
+
+        <ContactSection />
+
+        <FaqSection />
       </main>
 
       <Footer
         mediaOverrides={mediaOverrides}
-        onOpenBooking={scrollToBooking}
+        onOpenBooking={() => openBooking()}
         onOpenMediaManager={() => setMediaModalOpen(true)}
       />
 
-      <OpTokenModal
-        booking={generatedBooking}
-        tokenCode={tokenCode}
-        onClose={() => setGeneratedBooking(null)}
+      <OpBookingModal
+        isOpen={bookingModalOpen}
+        initialDepartment={selectedDepartment}
+        initialDoctorId={selectedDoctorId}
+        outstationTown={outstationTown}
+        onClose={() => setBookingModalOpen(false)}
       />
 
       <MediaManagerModal

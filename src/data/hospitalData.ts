@@ -1,18 +1,6 @@
 export type Language = 'en' | 'te';
 export type DepartmentId = 'urology' | 'gynecology' | 'orthopedics' | 'trauma';
 
-export interface MediaAssetEntry {
-  key: string;
-  label: string;
-  url: string;
-  fallbackUrl?: string;
-}
-
-/**
- * Centralized media configuration pointing directly to the authentic assets
- * hosted on https://www.amulyahospitals.com/.
- * Any key can be overridden locally via the Media Asset Manager stored in localStorage.
- */
 export const MEDIA_ASSETS = {
   logo: 'https://www.amulyahospitals.com/gallery/amulya-hospital.png',
   logoOg: 'https://www.amulyahospitals.com/gallery/ogs/logo.jpg',
@@ -51,9 +39,10 @@ export const MEDIA_ASSET_LABELS: { key: MediaAssetKey; label: string }[] = [
 export const HOSPITAL_INFO = {
   name: 'Amulya Hospital',
   subtitle: 'Multispeciality Hospital in Eluru',
-  addressShort: 'Ramachandra Rao Pet, Eluru',
+  addressShort: 'Rama Mahal Centre, Ramachandra Rao Pet, Eluru',
   addressFull:
     'Rama Mahal Centre, Gentsgate Road, Ramachandra Rao Pet, Eluru, Andhra Pradesh 534002',
+  landmark: 'Rama Mahal Centre, Gentsgate Road',
   landline: '08812-249732',
   landlineHref: 'tel:08812249732',
   whatsappDisplay: '+91 93479 63301',
@@ -77,13 +66,14 @@ export interface DoctorProfile {
   role: string;
   roleTe: string;
   qualifications: string;
-  experienceNote: string;
+  experienceLabel: string;
   imageKey: MediaAssetKey;
   fallbackImageKey: MediaAssetKey;
   focusAreas: string[];
   fellowships: string[];
   bio: string;
   opHours: string;
+  availableDays: string;
 }
 
 export const DOCTORS: DoctorProfile[] = [
@@ -95,18 +85,20 @@ export const DOCTORS: DoctorProfile[] = [
     role: 'Founder & Senior Consultant Orthopedician',
     roleTe: 'వ్యవస్థాపకులు & సీనియర్ ఆర్థోపెడిక్ సర్జన్',
     qualifications: 'MBBS, M.S. Orthopedics',
-    experienceNote: 'Nearly 3 Decades of Surgical Leadership',
+    experienceLabel: 'Nearly 3 Decades Exp',
     imageKey: 'doctorChenchaiah',
     fallbackImageKey: 'doctorChenchaiahAlt',
     focusAreas: [
       'Joint Replacement & Revision Arthroplasty',
       '24/7 Complex Accident & Fracture Stabilization',
       'Arthroscopic Ligament & Meniscus Surgery',
-      'Spine, Arthritis & Pediatric Orthopedics',
+      'Spine, Arthritis, Foot & Ankle Care',
+      'Pediatric Orthopedics & Osteoporosis',
     ],
-    fellowships: ['Master of Surgery (M.S.) in Orthopedics', 'Senior Trauma & Joint Care Specialist'],
-    bio: 'Founder of Amulya Hospital and one of Eluru’s most trusted orthopedic surgeons for nearly three decades, leading round-the-clock trauma stabilization, joint replacement, and bone recovery care.',
-    opHours: 'Mon – Sat · 9:30 AM – 1:00 PM & 4:00 PM – 8:30 PM',
+    fellowships: ['Master of Surgery (M.S.) in Orthopedics', 'Founder — Amulya Hospital Eluru'],
+    bio: 'Founder of Amulya Hospital and one of Eluru’s most respected orthopedic surgeons for nearly three decades, leading round-the-clock trauma stabilization, joint replacement, and bone recovery care.',
+    opHours: '9:30 AM – 1:00 PM & 4:00 PM – 8:30 PM',
+    availableDays: 'Monday – Saturday (24/7 Trauma On-Call)',
   },
   {
     id: 'sree-harsha',
@@ -116,21 +108,23 @@ export const DOCTORS: DoctorProfile[] = [
     role: 'Consultant Urologist & Andrologist',
     roleTe: 'కన్సల్టెంట్ యూరాలజిస్ట్ & ఆండ్రాలజిస్ట్',
     qualifications: 'MBBS, M.S. General Surgery, M.Ch Urology, Fellowship in Minimal Access Surgery',
-    experienceNote: 'Laser & Endoscopic Stone Specialist',
+    experienceLabel: 'M.Ch Super-Specialist',
     imageKey: 'doctorSreeHarsha',
     fallbackImageKey: 'doctorSreeHarshaAlt',
     focusAreas: [
-      'Laser & Endoscopic Kidney Stone Removal (RIRS / PCNL / URSL)',
-      'Prostate Enlargement Care (TURP / Laser)',
-      'Male Infertility, Varicocele & Andrology',
-      'Pediatric & Female Urology · Uro-Oncology',
+      'Endoscopic & Laser Kidney Stone Management (RIRS / PCNL / URSL)',
+      'Prostate Health & Laser / TURP Surgery',
+      'Male Infertility, Varicocele & Sexual Health',
+      'Female Urology & Pediatric Urology',
+      'Uro-Oncology & Minimal Access Surgery',
     ],
     fellowships: [
       'M.Ch Super-Specialty in Urology',
       'Fellowship in Minimal Access Surgery (F.MAS)',
     ],
-    bio: 'Super-specialist urologist and minimal access surgeon providing scarless laser kidney stone clearance, prostate interventions, and compassionate male and female urological care.',
-    opHours: 'Mon – Sat · 9:30 AM – 1:00 PM & 4:00 PM – 8:30 PM',
+    bio: 'Super-specialist urologist and minimal access surgeon providing scarless laser kidney stone clearance, prostate interventions, and confidential male and female urological care.',
+    opHours: '9:30 AM – 1:00 PM & 4:00 PM – 8:30 PM',
+    availableDays: 'Monday – Saturday',
   },
   {
     id: 'amulya',
@@ -141,21 +135,23 @@ export const DOCTORS: DoctorProfile[] = [
     roleTe: 'గైనకాలజిస్ట్, ప్రసూతి & సంతాన సాఫల్య నిపుణురాలు',
     qualifications:
       'MBBS, M.S. OBGY, Fellow in Minimal Access Surgery, Fellow in ART / Fertility',
-    experienceNote: 'High-Risk Maternity & Laparoscopic Care',
+    experienceLabel: 'F.MAS · F.ART',
     imageKey: 'doctorAmulya',
     fallbackImageKey: 'doctorAmulyaAlt',
     focusAreas: [
-      'High-Risk Pregnancy, Normal & Painless Delivery',
-      'PCOS, Hormonal Balance & Menstrual Health',
+      'High-Risk Pregnancy & Structured Antenatal Care',
+      'Normal & Painless Delivery Care',
+      'PCOS, Menstrual & Hormonal Disorders',
       'Infertility Evaluation & ART Fertility Pathways',
-      'Laparoscopic Fibroid, Ovarian Cyst & Endometriosis Surgery',
+      'Laparoscopic Gynec Surgeries (Fibroids, Cysts, Endometriosis)',
     ],
     fellowships: [
       'Fellowship in Minimal Access Surgery (F.MAS)',
       'Fellowship in Assisted Reproductive Technology (F.ART)',
     ],
-    bio: 'Dedicated women’s health, high-risk obstetrics, and fertility specialist combining gentle antenatal guidance with advanced minimally invasive gynecological laparoscopy.',
-    opHours: 'Mon – Sat · 9:30 AM – 1:00 PM & 4:00 PM – 8:00 PM',
+    bio: 'Dedicated women’s health, high-risk obstetrics, and fertility specialist combining gentle antenatal guidance, painless delivery care, and advanced minimally invasive gynecological laparoscopy.',
+    opHours: '9:30 AM – 1:00 PM & 4:00 PM – 8:00 PM',
+    availableDays: 'Monday – Saturday',
   },
 ];
 
@@ -169,6 +165,7 @@ export interface DepartmentHub {
   indexNumber: string;
   title: string;
   titleTe: string;
+  shortTitle: string;
   tagline: string;
   leadDoctorId: string;
   imageKey: MediaAssetKey;
@@ -176,6 +173,7 @@ export interface DepartmentHub {
   summary: string;
   procedures: string[];
   diagnosticSupport: string[];
+  protocolNote: string;
   faqs: DepartmentFAQ[];
 }
 
@@ -185,26 +183,29 @@ export const DEPARTMENTS: DepartmentHub[] = [
     indexNumber: '01',
     title: 'Orthopedics & Trauma Care',
     titleTe: 'ఆర్థోపెడిక్స్ & ట్రామా కేర్',
+    shortTitle: 'Orthopedics & Trauma',
     tagline: '24/7 Fracture Stabilization, Joint Replacement & Spine Care',
     leadDoctorId: 'chenchaiah',
     imageKey: 'deptOrthopedics',
     featureImageKey: 'specialtyOrthoFeature',
     summary:
-      'Comprehensive bone, joint, ligament, and emergency accident trauma care anchored by sterile laminar operation theatres and structured post-operative physiotherapy guidance.',
+      'Comprehensive bone, joint, ligament, and emergency accident trauma care anchored by sterile operation theatres, C-Arm fluoroscopy, and structured post-operative rehabilitation.',
     procedures: [
       'Total Knee & Hip Joint Replacement',
-      'Arthroscopic Ligament (ACL/PCL) & Meniscus Surgery',
-      '24/7 Accident, Polytrauma & Complex Fracture Fixation',
+      'Arthroscopic Ligament (ACL/PCL) Surgery',
+      '24/7 Accident & Fracture Management',
       'Foot & Ankle Reconstructive Care',
-      'Spine, Sciatica & Chronic Pain Management',
-      'Pediatric Orthopedics & Osteoporosis Therapy',
-      'Osteoarthritis & Inflammatory Arthritis Management',
+      'Spine & Chronic Pain Management',
+      'Pediatric Orthopedics & Osteoporosis',
+      'Arthritis & Joint Preservation Therapy',
     ],
     diagnosticSupport: [
       'Digital X-Ray & Trauma Imaging',
       'C-Arm Intra-Operative Fluoroscopy',
       'Calcium, Vitamin D & Bone Health Panels',
     ],
+    protocolNote:
+      'Immediate fracture splinting, rapid digital X-ray screening, and sterile surgical readiness available round the clock.',
     faqs: [
       {
         question: 'Is accident and fracture trauma care available at night or on Sundays?',
@@ -216,11 +217,6 @@ export const DEPARTMENTS: DepartmentHub[] = [
         answer:
           'Yes. Amulya Hospital supports eligible cashless corporate insurance policies as well as Aarogyasri and EHS schemes. Our front desk verifies your card prior to admission.',
       },
-      {
-        question: 'Can outstation patients get X-ray and consultation on the same day?',
-        answer:
-          'Yes. Morning OP visits allow digital X-ray imaging, blood tests, and orthopedic consultation within a single same-day visit.',
-      },
     ],
   },
   {
@@ -228,35 +224,33 @@ export const DEPARTMENTS: DepartmentHub[] = [
     indexNumber: '02',
     title: 'Urology & Andrology',
     titleTe: 'యూరాలజీ & ఆండ్రాలజీ',
+    shortTitle: 'Urology & Andrology',
     tagline: 'Scarless Laser Stone Clearance, Prostate & Reproductive Urology',
     leadDoctorId: 'sree-harsha',
     imageKey: 'deptUrology',
     featureImageKey: 'specialtyUroFeature',
     summary:
-      'Advanced endourology and minimal access surgical unit equipped for painless kidney stone fragmentation, prostate care, and confidential male reproductive treatment.',
+      'Advanced endourology and minimal access surgical unit equipped for painless laser kidney stone fragmentation, prostate interventions (TURP), and confidential male reproductive care.',
     procedures: [
       'Endoscopic & Laser Kidney Stone Surgery (RIRS, URSL, PCNL)',
-      'Prostate Enlargement Treatment (TURP & Laser)',
-      'Male Infertility, Varicocele & Sexual Health Counseling',
-      'Female Urology & Urinary Incontinence Care',
-      'Pediatric Urology & Congenital Urinary Care',
+      'Prostate Health & TURP Intervention',
+      'Male Infertility & Sexual Health',
+      'Female Urology & Continence Care',
+      'Pediatric Urology Care',
       'Uro-Oncology (Kidney, Bladder & Prostate)',
     ],
     diagnosticSupport: [
-      'Ultrasound KUB & Uroflowmetry Assessment',
-      'Renal Function & Stone Metabolic Profile',
+      'Ultrasound KUB & Uroflowmetry',
+      'Renal Function & Stone Profile',
       'Diagnostic Cystoscopy',
     ],
+    protocolNote:
+      'Minimally invasive laser and endoscopic pathways designed for short hospital stays and rapid return to daily routine.',
     faqs: [
       {
         question: 'Are kidney stone surgeries performed without large cuts?',
         answer:
-          'Yes. Most ureteric and kidney stones are cleared endoscopically using laser fragmentation (URSL / RIRS), allowing short hospital stays and rapid return to normal routine.',
-      },
-      {
-        question: 'What symptoms require an urgent Urology evaluation?',
-        answer:
-          'Severe flank or lower abdominal pain, blood in urine, burning urination with fever, or sudden difficulty passing urine should be evaluated promptly.',
+          'Yes. Most ureteric and kidney stones are cleared endoscopically using laser fragmentation (URSL / RIRS), allowing short hospital stays and rapid recovery.',
       },
       {
         question: 'Is male infertility and andrology consultation kept strictly private?',
@@ -270,25 +264,28 @@ export const DEPARTMENTS: DepartmentHub[] = [
     indexNumber: '03',
     title: 'Gynecology, Maternity & Fertility',
     titleTe: 'గైనకాలజీ, ప్రసూతి & సంతాన సాఫల్య విభాగం',
+    shortTitle: 'Gynecology & Fertility',
     tagline: 'Safe Motherhood, Minimal Access Laparoscopy & Fertility Pathways',
     leadDoctorId: 'amulya',
     imageKey: 'deptGynecology',
     featureImageKey: 'specialtyGynecFeature',
     summary:
-      'Warm, family-centered obstetrics, high-risk pregnancy monitoring, PCOS management, fertility assessment, and keyhole gynecologic surgery under one roof.',
+      'Warm, family-centered obstetrics, high-risk pregnancy monitoring, PCOS management, fertility assessment, and keyhole gynecologic surgery under one roof in Eluru.',
     procedures: [
-      'High-Risk Pregnancy & Structured Antenatal Care',
+      'High-Risk Pregnancy & Prenatal Care',
       'Normal & Painless Delivery Care',
-      'PCOS, Irregular Cycles & Adolescent Gynecology',
-      'Infertility Evaluation & ART Fertility Counseling',
-      'Laparoscopic Removal of Fibroids, Ovarian Cysts & Endometriosis',
-      'Postnatal Recovery & Breastfeeding Support',
+      'PCOS & Menstrual Disorders',
+      'Infertility & ART Assessments',
+      'Laparoscopic Gynec Surgeries (Fibroids, Cysts, Endometriosis)',
+      'Breastfeeding & Postnatal Support',
     ],
     diagnosticSupport: [
       'Antenatal & Pelvic Ultrasound Screening',
       'Hormonal, Thyroid & Fertility Panels',
       'Diagnostic Hysterolaparoscopy',
     ],
+    protocolNote:
+      'Evidence-based maternity monitoring paired with gentle, minimal-access keyhole surgical precision.',
     faqs: [
       {
         question: 'Do you handle high-risk pregnancies like gestational diabetes or hypertension?',
@@ -299,11 +296,6 @@ export const DEPARTMENTS: DepartmentHub[] = [
         question: 'Are fibroids and ovarian cysts treated via laparoscopy?',
         answer:
           'Yes. As a Fellow in Minimal Access Surgery, Dr. Amulya performs keyhole laparoscopic surgeries for fibroids, cysts, and endometriosis with minimal scarring.',
-      },
-      {
-        question: 'What is included in a first fertility consultation?',
-        answer:
-          'It includes a thorough couple history review, baseline hormonal and ultrasound evaluation, and a clear, step-by-step ART/fertility roadmap.',
       },
     ],
   },
@@ -316,6 +308,7 @@ export interface SymptomTriageItem {
   departmentId: DepartmentId;
   doctorId: string;
   urgencyNote: string;
+  tags: string[];
   conditions: string[];
   recommendedTests: string[];
   ctaLabel: string;
@@ -328,7 +321,8 @@ export const SYMPTOM_TRIAGE: SymptomTriageItem[] = [
     pillLabelTe: 'కిడ్నీ / మూత్ర సమస్యలు',
     departmentId: 'urology',
     doctorId: 'sree-harsha',
-    urgencyNote: 'Same-day Ultrasound KUB & Endourology Review Available',
+    urgencyNote: 'Same-Day Ultrasound KUB & Endourology Assessment Available',
+    tags: ['Kidney Stones', 'Burning Urine', 'Prostate', 'Andrology'],
     conditions: [
       'Kidney & Ureteric Stones (Flank or Back Colic)',
       'Burning Urination & Recurrent Urinary Infections',
@@ -349,6 +343,7 @@ export const SYMPTOM_TRIAGE: SymptomTriageItem[] = [
     departmentId: 'gynecology',
     doctorId: 'amulya',
     urgencyNote: 'Dedicated Antenatal & Women’s Health Consultation Hours',
+    tags: ['Maternity', 'PCOS', 'Fertility / ART', 'Fibroids'],
     conditions: [
       'Early Pregnancy Confirmation & High-Risk Antenatal Care',
       'PCOS, Irregular Periods & Hormonal Imbalance',
@@ -368,7 +363,8 @@ export const SYMPTOM_TRIAGE: SymptomTriageItem[] = [
     pillLabelTe: 'కీళ్ళు / వెన్ను / ఎముకల నొప్పి',
     departmentId: 'orthopedics',
     doctorId: 'chenchaiah',
-    urgencyNote: 'On-Site Digital X-Ray & Orthopedic Review',
+    urgencyNote: 'On-Site Digital X-Ray & Senior Orthopedic Review',
+    tags: ['Knee Pain', 'Fracture', 'Spine / Back', 'Arthritis'],
     conditions: [
       'Knee Osteoarthritis & Chronic Joint Stiffness',
       'Slip Disc, Lower Backache & Cervical Spondylosis',
@@ -388,7 +384,8 @@ export const SYMPTOM_TRIAGE: SymptomTriageItem[] = [
     pillLabelTe: 'ప్రమాదం / అత్యవసర చికిత్స',
     departmentId: 'trauma',
     doctorId: 'chenchaiah',
-    urgencyNote: '24/7 Emergency & Trauma Stabilization — Walk In or Call 08812-249732',
+    urgencyNote: '24/7 Emergency & Trauma Stabilization — Call 08812-249732',
+    tags: ['Road Accident', 'Trauma', '24/7 Emergency', 'Acute Pain'],
     conditions: [
       'Road Traffic Accidents & Acute Limb Fractures',
       'Deep Lacerations, Dislocations & Crush Injuries',
@@ -401,6 +398,54 @@ export const SYMPTOM_TRIAGE: SymptomTriageItem[] = [
       'Emergency Surgical & OT Readiness',
     ],
     ctaLabel: 'Book Priority Trauma Slot',
+  },
+];
+
+export interface HospitalFacilityItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  imageKey: MediaAssetKey;
+}
+
+export const HOSPITAL_FACILITIES: HospitalFacilityItem[] = [
+  {
+    id: 'laser-ot',
+    title: 'Advanced Laser & Laparoscopic OT',
+    subtitle: 'Minimally Invasive Surgical Suites',
+    description:
+      'Equipped for scarless laser kidney stone clearance (RIRS/URSL), laparoscopic gynecology, arthroscopy, and joint replacement.',
+    highlights: ['Endourology & Laser Suite', 'Laparoscopic Tower', 'C-Arm Fluoroscopy'],
+    imageKey: 'specialtyUroFeature',
+  },
+  {
+    id: 'trauma-bay',
+    title: '24/7 Trauma & Fracture Stabilization',
+    subtitle: 'Zero-Wait Accident Response',
+    description:
+      'Round-the-clock casualty triage led by Senior Orthopedic & Surgical teams for road traffic accidents and acute fractures.',
+    highlights: ['24/7 Casualty Triage', 'Immediate Splinting & Fixation', 'Emergency OT Backup'],
+    imageKey: 'specialtyOrthoFeature',
+  },
+  {
+    id: 'maternity-suite',
+    title: 'Maternity, Labor & Recovery Suites',
+    subtitle: 'Safe & Supportive Motherhood',
+    description:
+      'Dedicated antenatal monitoring, painless delivery support, postnatal recovery care, and breastfeeding guidance.',
+    highlights: ['High-Risk Pregnancy Care', 'Painless Delivery Support', 'Breastfeeding Counseling'],
+    imageKey: 'specialtyGynecFeature',
+  },
+  {
+    id: 'diagnostics-tpa',
+    title: 'On-Site Diagnostics & Cashless Desk',
+    subtitle: 'Same-Day Lab, Imaging & Insurance',
+    description:
+      'Integrated X-Ray, Ultrasound, clinical pathology lab, and an active Insurance / Aarogyasri / EHS verification desk.',
+    highlights: ['Digital X-Ray & Ultrasound', 'Clinical Pathology Lab', 'Aarogyasri & EHS Desk'],
+    imageKey: 'heroBanner1',
   },
 ];
 
@@ -420,7 +465,7 @@ export const CATCHMENT_TOWNS: CatchmentTown[] = [
     distanceKm: 48,
     driveTime: '55 mins via NH-16',
     corridor: 'NH-16 East Corridor',
-    recommendedWindow: 'Morning 9:30 AM Slot (Finish Scan + Consult by 1:00 PM)',
+    recommendedWindow: 'Morning 9:30 AM Slot (Scan + Consult by 1:00 PM)',
   },
   {
     name: 'Hanuman Junction',
@@ -494,7 +539,7 @@ export const PATIENT_REVIEWS: PatientReview[] = [
     id: 'alla-lakshmana',
     patientName: 'Alla Lakshmana',
     location: 'Eluru Region',
-    department: 'Urology & Endoscopic Surgery',
+    department: 'Endoscopic Kidney Stone Surgery',
     doctorName: 'Dr. Sree Harsha Nutalapati',
     quote:
       'Visited Amulya Hospital for kidney stones. Endoscopic surgery was done by Dr. Sree Harsha. Recovered well and completely satisfied with the treatment.',
@@ -503,7 +548,7 @@ export const PATIENT_REVIEWS: PatientReview[] = [
     id: 'gopi-chandu',
     patientName: 'Gopi Chandu',
     location: 'Eluru',
-    department: 'Urology & Stone Care',
+    department: 'Endoscopic Urology Care',
     doctorName: 'Dr. Sree Harsha Nutalapati',
     quote:
       'Endoscopic kidney stone surgery done by Dr. Sree Harsha at Amulya Hospital. Very happy with the treatment and care. Best hospital for urology problems in Eluru.',
@@ -512,7 +557,7 @@ export const PATIENT_REVIEWS: PatientReview[] = [
     id: 'ramesh-pamarthi',
     patientName: 'Ramesh Pamarthi',
     location: 'Eluru',
-    department: 'Orthopedics & Fracture Care',
+    department: 'Orthopedics & Foot Fracture',
     doctorName: 'Dr. I. C. Chenchaiah',
     quote:
       'Had excellent treatment by Dr. I. C. Chenchaiah garu for a foot fracture. Recovered quickly and smoothly.',
@@ -522,88 +567,129 @@ export const PATIENT_REVIEWS: PatientReview[] = [
     patientName: 'Palapati Roja',
     location: 'Eluru',
     department: 'Orthopedics & Urology',
-    doctorName: 'Multi-Department Care',
+    doctorName: 'Multi-Department Consultation',
     quote:
       'Efficient and well-organized hospital. Very happy with the consultation and treatment from both the Orthopedic and Urology departments.',
   },
 ];
 
+export const INSURANCE_PARTNERS = [
+  'Dr. YSR Aarogyasri',
+  'EHS (Employees Health Scheme)',
+  'Star Health Insurance',
+  'HDFC ERGO Health',
+  'ICICI Lombard TPA',
+  'Cashless Corporate Desk',
+];
+
+export const GENERAL_FAQS: DepartmentFAQ[] = [
+  {
+    question: 'What are the OP consultation timings at Amulya Hospital, Eluru?',
+    answer:
+      'Regular Outpatient (OP) consultations run Monday to Saturday from 9:00 AM to 9:00 PM, with an afternoon break from 1:00 PM to 3:30 PM. Our Emergency & Trauma Care unit remains open 24/7.',
+  },
+  {
+    question: 'How does the 30-second Digital OP Token booking work?',
+    answer:
+      'Select your department and doctor, choose Morning or Evening session, and enter your name and WhatsApp number. You immediately receive a digital OP Token Pass that you can send directly to our WhatsApp desk (+91 93479 63301) or present at reception.',
+  },
+  {
+    question: 'Can patients traveling from Tadepalligudem, Jangareddygudem, or Nuziveedu finish tests on the same day?',
+    answer:
+      'Yes. Our Outstation Patient Fast-Track coordinates morning lab tests, X-ray or Ultrasound imaging, and specialist consultation in one day so families do not have to make multiple trips to Eluru.',
+  },
+  {
+    question: 'Does Amulya Hospital accept Aarogyasri, EHS, and private cashless insurance?',
+    answer:
+      'Yes. We support eligible cashless health insurance plans, Aarogyasri, and EHS schemes. Please bring your policy card or Aarogyasri/EHS ID to our front desk for quick pre-authorization.',
+  },
+  {
+    question: 'Where is Amulya Hospital located in Eluru?',
+    answer:
+      'We are located at Rama Mahal Centre, Gentsgate Road, Ramachandra Rao Pet, Eluru, Andhra Pradesh 534002. You can call our helpline anytime at 08812-249732.',
+  },
+];
+
 export const UI_TRANSLATIONS = {
   en: {
-    utilityInsurance: 'Cashless Insurance · Aarogyasri & EHS Accepted',
-    emergencyPrefix: '24/7 Emergency Helpline',
-    navAbout: 'About Legacy',
-    navSpecialties: 'Centers of Excellence',
+    emergencyTopLabel: '24/7 Emergency & Trauma Care',
+    navHome: 'Home',
+    navCareFinder: 'Care Finder',
+    navSpecialties: 'Specialties',
     navDoctors: 'Our Doctors',
+    navFacilities: 'Facilities',
     navOutstation: 'Outstation Care',
     navStories: 'Patient Stories',
+    navContact: 'Contact',
     bookOpCta: 'Book OP Slot',
-    heroKicker: 'Rama Mahal Centre · Ramachandra Rao Pet · Eluru',
-    heroTitle: 'World-Class Surgical & Maternity Care in the Heart of Eluru',
+    heroLine1: 'Comprehensive Care',
+    heroLine2: 'Across Key Specialties',
+    heroLine3: 'World-Class Surgical & Maternity Care in Eluru for',
+    heroHighlight: 'Every Stage of Life',
     heroSubtitle:
-      'Trusted multispeciality excellence in Orthopedics & Trauma, Laser Urology & Andrology, and Gynecology, Maternity & Fertility — supported by 24/7 emergency readiness.',
-    heroPrimaryCta: 'Book OP Slot',
-    heroEmergencyCta: '24/7 Trauma Call',
-    trustItems: [
-      { metric: '20+ Years', label: 'Clinical Legacy in Eluru' },
-      { metric: '20,000+', label: 'Patients Treated with Care' },
-      { metric: 'Laser & OT', label: 'Advanced Laparoscopic Theatres' },
-      { metric: 'Cashless', label: 'Aarogyasri, EHS & Insurance' },
-    ],
-    bookingTitle: 'Book an OP Consultation',
-    bookingSubtitle: '30-Second Instant Digital OP Token',
-    legacyKicker: 'Nearly Three Decades of Ethical Medicine',
-    legacyTitle: 'Built for Eluru Families, Trusted Across West Godavari & Krishna Districts',
-    triageKicker: 'Not Sure Which Specialist to Visit?',
-    triageTitle: 'Symptom-to-Specialist Triage Guide',
-    triageSubtitle:
-      'Select what brings you in today to see common conditions treated, recommended diagnostic tests, and the matching Amulya specialist.',
-    specialtiesKicker: 'Centers of Excellence',
-    specialtiesTitle: 'Three Specialized Clinical Hubs Under One Roof',
-    doctorsKicker: 'Our Medical Leadership',
-    doctorsTitle: 'Experienced Consultants Dedicated to Your Recovery',
-    outstationKicker: 'Outstation Patient Fast-Track',
-    outstationTitle: 'Traveling to Eluru? Finish Lab, Scan & Specialist Review in One Day',
-    storiesKicker: 'Verified Patient Voices',
-    storiesTitle: 'Real Recoveries Shared by Families We Have Cared For',
+      'nearly three decades of clinical trust in Orthopedics & Trauma, Laser Urology & Andrology, and Gynecology, Maternity & Fertility — with 24/7 emergency readiness.',
+    heroPrimaryCta: 'Book OP Consultation',
+    heroEmergencyCta: '24/7 Trauma Care',
+    careFinderBadge: 'Interactive Care Finder',
+    careFinderTitle: 'Not Sure Which Doctor to Consult?',
+    careFinderSubtitle:
+      'Select your symptom or health concern below to view common conditions, recommended tests, and book directly with the right Amulya specialist.',
+    specialtiesBadge: 'Multispeciality Excellence',
+    specialtiesTitle: 'Our Medical Centers of Excellence',
+    specialtiesSubtitle:
+      'Equipped with Laser & Laparoscopic operation theatres, digital diagnostics, and experienced clinical leadership in Ramachandra Rao Pet, Eluru.',
+    doctorsBadge: 'Expert Medical Faculty',
+    doctorsTitle: 'Meet Our Esteemed Doctors & Surgeons',
+    doctorsSubtitle:
+      'Dedicated team of experienced specialists committed to ethical diagnosis, surgical precision, and compassionate patient recovery.',
+    facilitiesBadge: 'Clinical Infrastructure',
+    facilitiesTitle: 'Hospital Facilities & 24/7 Emergency Units',
+    outstationBadge: 'Outstation Patient Fast-Track',
+    outstationTitle: 'Traveling to Eluru? Same-Day Lab, Scan & Specialist Review',
+    storiesBadge: 'Trusted by 20,000+ Patients',
+    storiesTitle: 'Stories of Recovery & Trust',
+    storiesSubtitle:
+      'Real experiences from patients treated at Amulya Hospital in Eluru and neighboring towns.',
   },
   te: {
-    utilityInsurance: 'క్యాష్‌లెస్ ఇన్సూరెన్స్ · ఆరోగ్యశ్రీ & EHS సదుపాయం',
-    emergencyPrefix: '24/7 అత్యవసర హెల్ప్‌లైన్',
-    navAbout: 'మా చరిత్ర',
-    navSpecialties: 'ప్రత్యేక విభాగాలు',
-    navDoctors: 'మా వైద్యులు',
-    navOutstation: 'పొరుగు ప్రాంతాల సేవ',
+    emergencyTopLabel: '24/7 అత్యవసర & ట్రామా సేవలు',
+    navHome: 'హోమ్',
+    navCareFinder: 'లక్షణాల గైడ్',
+    navSpecialties: 'విభాగాలు',
+    navDoctors: 'వైద్యులు',
+    navFacilities: 'సదుపాయాలు',
+    navOutstation: 'పొరుగు పట్టణాలు',
     navStories: 'రోగుల అనుభవాలు',
-    bookOpCta: 'OP స్లాట్ బుక్ చేయండి',
-    heroKicker: 'రామమహల్ సెంటర్ · రామచంద్ర రావు పేట · ఏలూరు',
-    heroTitle: 'ఏలూరు నడిబొడ్డున ప్రపంచ స్థాయి శస్త్రచికిత్స & ప్రసూతి వైద్య సేవలు',
+    navContact: 'సంప్రదించండి',
+    bookOpCta: 'OP బుక్ చేయండి',
+    heroLine1: 'సమగ్ర వైద్య సంరక్షణ',
+    heroLine2: 'ప్రధాన స్పెషాలిటీ విభాగాలలో',
+    heroLine3: 'ఏలూరు నడిబొడ్డున ప్రపంచ స్థాయి శస్త్రచికిత్స & ప్రసూతి సేవలు',
+    heroHighlight: 'జీవితంలోని ప్రతి దశకు భరోసా',
     heroSubtitle:
-      'ఆర్థోపెడిక్స్ & ట్రామా, లేజర్ యూరాలజీ & ఆండ్రాలజీ, మరియు గైనకాలజీ, ప్రసూతి & సంతాన సాఫల్య విభాగాలలో నమ్మకమైన వైద్య సేవలు — 24/7 అత్యవసర విభాగంతో.',
+      'ఆర్థోపెడిక్స్ & ట్రామా, లేజర్ యూరాలజీ & ఆండ్రాలజీ, మరియు గైనకాలజీ, ప్రసూతి & సంతాన సాఫల్య విభాగాలలో నమ్మకమైన వైద్యం — 24/7 అత్యవసర విభాగంతో.',
     heroPrimaryCta: 'OP అపాయింట్‌మెంట్ బుక్ చేయండి',
     heroEmergencyCta: '24/7 అత్యవసర కాల్',
-    trustItems: [
-      { metric: '20+ ఏళ్లు', label: 'ఏలూరులో వైద్య నమ్మకం' },
-      { metric: '20,000+', label: 'చికిత్స పొందిన రోగులు' },
-      { metric: 'లేజర్ & OT', label: 'ఆధునిక లాపరోస్కోపిక్ థియేటర్లు' },
-      { metric: 'క్యాష్‌లెస్', label: 'ఆరోగ్యశ్రీ, EHS & ఇన్సూరెన్స్' },
-    ],
-    bookingTitle: 'OP కన్సల్టేషన్ బుక్ చేయండి',
-    bookingSubtitle: '30 సెకన్లలో డిజిటల్ OP టోకెన్ పొందండి',
-    legacyKicker: 'దాదాపు మూడు దశాబ్దాల విశ్వసనీయ వైద్య సేవ',
-    legacyTitle: 'ఏలూరు మరియు చుట్టుపక్కల జిల్లాల కుటుంబాల నమ్మకానికి చిరునామా',
-    triageKicker: 'ఏ డాక్టర్‌ను కలవాలో సందేహంగా ఉందా?',
-    triageTitle: 'లక్షణాల ఆధారిత వైద్య నిపుణుల మార్గదర్శి',
-    triageSubtitle:
+    careFinderBadge: 'లక్షణాల ఆధారిత వైద్య మార్గదర్శి',
+    careFinderTitle: 'ఏ డాక్టర్‌ను కలవాలో సందేహంగా ఉందా?',
+    careFinderSubtitle:
       'మీ ఆరోగ్య సమస్యను ఎంచుకుని సంబంధిత పరీక్షలు మరియు సరైన అమూల్య హాస్పిటల్ నిపుణుడిని తెలుసుకోండి.',
-    specialtiesKicker: 'ప్రత్యేక వైద్య కేంద్రాలు',
-    specialtiesTitle: 'ఒకే పైకప్పు క్రింద మూడు ప్రధాన సూపర్-స్పెషాలిటీ విభాగాలు',
-    doctorsKicker: 'మా వైద్య బృందం',
-    doctorsTitle: 'మీ సంపూర్ణ ఆరోగ్యానికి అంకితమైన అనుభవజ్ఞులైన వైద్య నిపుణులు',
-    outstationKicker: 'పొరుగు పట్టణాల రోగుల కోసం ఫాస్ట్-ట్రాక్ సేవ',
+    specialtiesBadge: 'సూపర్-స్పెషాలిటీ వైద్య కేంద్రాలు',
+    specialtiesTitle: 'మా ప్రధాన వైద్య విభాగాలు',
+    specialtiesSubtitle:
+      'ఏలూరు రామచంద్ర రావు పేటలో ఆధునిక లేజర్ & లాపరోస్కోపిక్ ఆపరేషన్ థియేటర్లతో సమగ్ర వైద్య సేవలు.',
+    doctorsBadge: 'మా వైద్య బృందం',
+    doctorsTitle: 'మా అనుభవజ్ఞులైన వైద్య నిపుణులు',
+    doctorsSubtitle:
+      'రోగుల సంపూర్ణ ఆరోగ్యానికి అంకితమైన అనుభవజ్ఞులైన సర్జన్లు మరియు వైద్యులు.',
+    facilitiesBadge: 'ఆసుపత్రి సదుపాయాలు',
+    facilitiesTitle: 'ఆధునిక సదుపాయాలు & 24/7 అత్యవసర విభాగం',
+    outstationBadge: 'పొరుగు పట్టణాల రోగుల ఫాస్ట్-ట్రాక్ సేవ',
     outstationTitle: 'ఇతర పట్టణాల నుండి వస్తున్నారా? ఒకే రోజులో ల్యాబ్, స్కాన్ & డాక్టర్ పరీక్ష',
-    storiesKicker: 'రోగుల నిజమైన అనుభవాలు',
-    storiesTitle: 'మా వద్ద చికిత్స పొంది కోలుకున్న కుటుంబాల మాటలు',
+    storiesBadge: '20,000+ రోగుల నమ్మకం',
+    storiesTitle: 'రోగుల కోలుకున్న అనుభవాలు',
+    storiesSubtitle:
+      'ఏలూరు మరియు చుట్టుపక్కల పట్టణాల నుండి అమూల్య హాస్పిటల్‌లో చికిత్స పొందిన రోగుల మాటలు.',
   },
 } as const;
 

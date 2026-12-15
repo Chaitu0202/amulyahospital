@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowRight, ChevronDown, X, Check, Award } from 'lucide-react';
+import {
+  Activity,
+  ArrowRight,
+  Baby,
+  Bone,
+  CheckCircle2,
+  ChevronDown,
+  Droplets,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import {
   DEPARTMENTS,
   DOCTORS,
@@ -24,236 +34,253 @@ export const CentersOfExcellence: React.FC<CentersOfExcellenceProps> = ({
   onBookDepartment,
 }) => {
   const t = UI_TRANSLATIONS[language];
-  const [activeModalDept, setActiveModalDept] = useState<DepartmentHub | null>(null);
-  const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
+  const [selectedDeptId, setSelectedDeptId] = useState<DepartmentHub['id']>(DEPARTMENTS[0].id);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [openFaqIdx, setOpenFaqIdx] = useState(0);
 
-  const openModal = (dept: DepartmentHub) => {
-    setActiveModalDept(dept);
-    setOpenFaqIdx(0);
+  const activeDept = DEPARTMENTS.find((d) => d.id === selectedDeptId) || DEPARTMENTS[0];
+  const activeDoctor = DOCTORS.find((d) => d.id === activeDept.leadDoctorId) || DOCTORS[0];
+
+  const getDeptIcon = (id: DepartmentHub['id']) => {
+    switch (id) {
+      case 'orthopedics':
+        return <Bone className="w-5 h-5" />;
+      case 'urology':
+        return <Droplets className="w-5 h-5" />;
+      case 'gynecology':
+        return <Baby className="w-5 h-5" />;
+      default:
+        return <Activity className="w-5 h-5" />;
+    }
   };
 
-  const modalDoctor = activeModalDept
-    ? DOCTORS.find((d) => d.id === activeModalDept.leadDoctorId) || DOCTORS[0]
-    : null;
-
   return (
-    <section id="specialties" className="py-14 sm:py-20 bg-white border-t clinical-divider">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-10">
-          <p className="text-sm font-medium text-[#D95D39] mb-2">{t.specialtiesKicker}</p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A2421] leading-tight">
-            {t.specialtiesTitle}
-          </h2>
+    <section id="specialties" className="py-16 sm:py-24 bg-white border-t border-[#0F3D3E]/12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Exact 4S Header Row */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EBF3F0] text-[#0F3D3E] text-xs font-bold uppercase tracking-wider mb-3">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#D95D39]" />
+              <span>{t.specialtiesBadge}</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A2421] font-heading">
+              {t.specialtiesTitle}
+            </h2>
+            <p className="mt-2 text-base text-[#52605C] max-w-2xl">{t.specialtiesSubtitle}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onBookDepartment(activeDept.id, activeDoctor.id)}
+            className="self-start md:self-auto flex items-center gap-2 text-sm font-bold text-[#0F3D3E] hover:text-white bg-[#EBF3F0] hover:bg-[#0F3D3E] px-5 py-2.5 rounded-full transition-colors border border-[#0F3D3E]/20 cursor-pointer shrink-0"
+          >
+            <span>Book Department OPD</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Exact 4S Department Tab Selector Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
           {DEPARTMENTS.map((dept) => {
-            const leadDoc = DOCTORS.find((d) => d.id === dept.leadDoctorId) || DOCTORS[0];
+            const isSelected = dept.id === activeDept.id;
             return (
-              <article
+              <button
                 key={dept.id}
-                className="group bg-[#FAF9F6] rounded-2xl clinical-border overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+                type="button"
+                onClick={() => setSelectedDeptId(dept.id)}
+                className={`p-4 rounded-2xl text-left transition-all duration-200 border flex items-center gap-4 cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#0F3D3E] text-white border-[#0F3D3E] shadow-lg scale-[1.01]'
+                    : 'bg-[#FAF9F6] hover:bg-[#EBF3F0] text-[#1A2421] border-[#0F3D3E]/12'
+                }`}
               >
-                <div>
-                  <div className="relative h-52 sm:h-56 overflow-hidden bg-[#EBF3F0]">
-                    <ResilientImage
-                      src={resolveMediaUrl(dept.imageKey, mediaOverrides)}
-                      fallbackSrc={resolveMediaUrl(dept.featureImageKey, mediaOverrides)}
-                      alt={dept.title}
-                      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                      fallbackTitle={dept.title}
-                      fallbackSubtitle={dept.tagline}
-                    />
+                <div
+                  className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                    isSelected
+                      ? 'bg-white text-[#D95D39] shadow-sm'
+                      : 'bg-white text-[#0F3D3E] shadow-xs border border-[#0F3D3E]/10'
+                  }`}
+                >
+                  {getDeptIcon(dept.id)}
+                </div>
+                <div className="min-w-0">
+                  <div className="font-bold text-sm sm:text-base leading-snug truncate">
+                    {language === 'te' ? dept.titleTe : dept.title}
                   </div>
-
-                  <div className="p-6">
-                    <p className="text-xs font-medium text-[#52605C] mb-1.5 tabular-nums">
-                      {dept.indexNumber} · {leadDoc.name}
-                    </p>
-                    <h3 className="font-serif text-xl font-semibold text-[#1A2421] mb-2">
-                      {language === 'te' ? dept.titleTe : dept.title}
-                    </h3>
-                    <p className="text-sm text-[#52605C] leading-relaxed mb-4">
-                      {dept.summary}
-                    </p>
-
-                    <ul className="space-y-1.5 text-[13px] text-[#1A2421] border-t clinical-divider pt-4">
-                      {dept.procedures.slice(0, 4).map((proc) => (
-                        <li key={proc} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#0F3D3E] shrink-0 mt-1" />
-                          <span>{proc}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div
+                    className={`text-xs truncate mt-0.5 ${
+                      isSelected ? 'text-white/80' : 'text-[#52605C]'
+                    }`}
+                  >
+                    {dept.tagline}
                   </div>
                 </div>
-
-                <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => openModal(dept)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D3E] hover:text-[#D95D39] transition-colors cursor-pointer"
-                  >
-                    <span>Procedures &amp; FAQs</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => onBookDepartment(dept.id, leadDoc.id)}
-                    className="px-3.5 py-2 rounded-xl bg-white clinical-border text-xs font-semibold text-[#1A2421] hover:bg-[#0F3D3E] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    Book OP
-                  </button>
-                </div>
-              </article>
+              </button>
             );
           })}
         </div>
-      </div>
 
-      {/* Department & Doctor Detail Modal with FAQ Accordion */}
-      {activeModalDept && modalDoctor && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F3D3E]/55 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="dept-modal-title"
-          onClick={() => setActiveModalDept(null)}
-        >
-          <div
-            className="bg-white rounded-2xl clinical-border max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative h-52 sm:h-60 bg-[#EBF3F0]">
-              <ResilientImage
-                src={resolveMediaUrl(activeModalDept.imageKey, mediaOverrides)}
-                fallbackSrc={resolveMediaUrl(activeModalDept.featureImageKey, mediaOverrides)}
-                alt={activeModalDept.title}
-                className="w-full h-full object-cover"
-                fallbackTitle={activeModalDept.title}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F3D3E]/85 via-[#0F3D3E]/30 to-transparent" />
-
-              <button
-                type="button"
-                onClick={() => setActiveModalDept(null)}
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-[#1A2421] hover:bg-white flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Close department details"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="absolute bottom-5 left-6 right-6 text-white">
-                <p className="text-xs font-medium text-white/85">
-                  Department {activeModalDept.indexNumber} · Amulya Hospital Eluru
-                </p>
-                <h3 id="dept-modal-title" className="font-serif text-2xl sm:text-3xl font-semibold">
-                  {language === 'te' ? activeModalDept.titleTe : activeModalDept.title}
+        {/* Exact 4S Large Featured Showcase Card (rounded-[32px]) */}
+        <div className="bg-white text-[#1A2421] rounded-[32px] overflow-hidden shadow-xl border border-[#0F3D3E]/12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EBF3F0] text-[#0F3D3E] text-xs font-bold tracking-wider">
+                  <span>Lead Specialist: {activeDoctor.name}</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1A2421] font-heading">
+                  {language === 'te' ? activeDept.titleTe : activeDept.title}
                 </h3>
+                <p className="text-[#52605C] text-sm sm:text-base leading-relaxed">
+                  {activeDept.summary}
+                </p>
+              </div>
+
+              <div className="space-y-3 pt-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#D95D39]">
+                  Key Procedures &amp; Clinical Offerings:
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {activeDept.procedures.map((proc) => (
+                    <div
+                      key={proc}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[#1A2421] bg-[#FAF9F6] p-3 rounded-2xl border border-[#0F3D3E]/10"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-0.5" />
+                      <span>{proc}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-[#0F3D3E]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="text-xs text-[#52605C]">
+                  <strong className="text-[#0F3D3E]">Amulya Clinical Protocol:</strong>{' '}
+                  {activeDept.protocolNote}
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpenFaqIdx(0);
+                      setModalOpen(true);
+                    }}
+                    className="px-4 py-2.5 rounded-full border border-[#0F3D3E]/20 text-xs font-bold text-[#0F3D3E] hover:bg-[#EBF3F0] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    FAQs &amp; Credentials
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onBookDepartment(activeDept.id, activeDoctor.id)}
+                    className="px-5 py-2.5 rounded-full bg-[#D95D39] hover:bg-[#C24E2B] text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shadow-sm"
+                  >
+                    Consult Specialist
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-7">
-              {/* Lead Specialist Credentials */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-[#FAF9F6] clinical-border">
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-20 rounded-xl overflow-hidden clinical-border bg-[#EBF3F0] shrink-0">
-                    <ResilientImage
-                      src={resolveMediaUrl(modalDoctor.imageKey, mediaOverrides)}
-                      fallbackSrc={resolveMediaUrl(modalDoctor.fallbackImageKey, mediaOverrides)}
-                      alt={modalDoctor.name}
-                      className="w-full h-full object-cover object-top"
-                      fallbackTitle={modalDoctor.name}
-                    />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-[#D95D39]">Department Lead</p>
-                    <h4 className="font-serif text-lg font-semibold text-[#1A2421]">
-                      {modalDoctor.name}
-                    </h4>
-                    <p className="text-xs text-[#52605C] mt-0.5">{modalDoctor.qualifications}</p>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-xs text-[#0F3D3E]">
-                      {modalDoctor.fellowships.map((f) => (
-                        <span key={f} className="inline-flex items-center gap-1">
-                          <Award className="w-3.5 h-3.5 shrink-0" />
-                          <span>{f}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const deptId = activeModalDept.id;
-                    const docId = modalDoctor.id;
-                    setActiveModalDept(null);
-                    onBookDepartment(deptId, docId);
-                  }}
-                  className="px-5 py-2.5 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Book Consultation
-                </button>
+            <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-full bg-[#EBF3F0]">
+              <ResilientImage
+                src={resolveMediaUrl(activeDept.imageKey, mediaOverrides)}
+                fallbackSrc={resolveMediaUrl(activeDept.featureImageKey, mediaOverrides)}
+                alt={activeDept.title}
+                className="w-full h-full object-cover object-center"
+                fallbackTitle={activeDept.title}
+                fallbackSubtitle={activeDept.tagline}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F3D3E]/85 via-[#0F3D3E]/20 to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6 text-white">
+                <p className="text-xs font-semibold text-amber-200 uppercase tracking-wider">
+                  {activeDoctor.qualifications}
+                </p>
+                <p className="text-lg font-bold font-heading mt-0.5">{activeDoctor.name}</p>
+                <p className="text-xs text-white/85 mt-1">{activeDoctor.role}</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-              {/* Procedures & Diagnostic Support */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-serif text-lg font-semibold text-[#1A2421] mb-3">
-                    Specialized Procedures
-                  </h4>
-                  <ul className="space-y-2 text-sm text-[#1A2421]">
-                    {activeModalDept.procedures.map((proc) => (
-                      <li key={proc} className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-[#0F3D3E] shrink-0 mt-0.5" />
-                        <span>{proc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-serif text-lg font-semibold text-[#1A2421] mb-3">
-                    On-Site Diagnostics
-                  </h4>
-                  <ul className="space-y-2 text-sm text-[#52605C]">
-                    {activeModalDept.diagnosticSupport.map((diag) => (
-                      <li key={diag} className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-[#D95D39] shrink-0 mt-0.5" />
-                        <span>{diag}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+      {/* Department Details & FAQ Modal */}
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F3D3E]/60 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="bg-white rounded-3xl border border-[#0F3D3E]/15 max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-6 sm:p-7 border-b border-[#0F3D3E]/12 flex items-start justify-between gap-4 bg-[#FAF9F6]">
+              <div>
+                <p className="text-xs font-bold text-[#D95D39] uppercase tracking-wider">
+                  Department Overview &amp; FAQs
+                </p>
+                <h3 className="text-2xl font-extrabold text-[#1A2421] font-heading mt-1">
+                  {activeDept.title}
+                </h3>
+                <p className="text-xs text-[#52605C] mt-1">
+                  Lead: {activeDoctor.name} ({activeDoctor.qualifications})
+                </p>
               </div>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="w-9 h-9 rounded-full bg-white border border-[#0F3D3E]/15 flex items-center justify-center text-[#1A2421] cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-              {/* FAQ Accordion */}
-              <div className="border-t clinical-divider pt-6">
-                <h4 className="font-serif text-lg font-semibold text-[#1A2421] mb-3">
-                  Frequently Asked Questions
+            <div className="p-6 sm:p-7 space-y-6">
+              <div>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#52605C] mb-2.5">
+                  Diagnostic &amp; Surgical Support
                 </h4>
-                <div className="divide-y divide-[#0F3D3E]/12 border border-[#0F3D3E]/12 rounded-xl overflow-hidden">
-                  {activeModalDept.faqs.map((faq, idx) => {
+                <div className="flex flex-wrap gap-2">
+                  {activeDept.diagnosticSupport.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1.5 rounded-full bg-[#EBF3F0] text-[#0F3D3E] text-xs font-semibold"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#52605C] mb-3">
+                  Department FAQs
+                </h4>
+                <div className="space-y-2.5">
+                  {activeDept.faqs.map((faq, idx) => {
                     const isOpen = openFaqIdx === idx;
                     return (
-                      <div key={faq.question} className="bg-[#FAF9F6]">
+                      <div
+                        key={faq.question}
+                        className="rounded-2xl border border-[#0F3D3E]/12 bg-[#FAF9F6] overflow-hidden"
+                      >
                         <button
                           type="button"
                           onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
-                          className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-semibold text-[#1A2421] hover:bg-[#EBF3F0]/50 transition-colors cursor-pointer"
-                          aria-expanded={isOpen}
+                          className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-bold text-[#1A2421] cursor-pointer"
                         >
                           <span>{faq.question}</span>
                           <ChevronDown
-                            className={`w-4 h-4 text-[#0F3D3E] shrink-0 transition-transform duration-200 ${
+                            className={`w-4 h-4 text-[#0F3D3E] shrink-0 transition-transform ${
                               isOpen ? 'rotate-180' : ''
                             }`}
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-4 pb-4 text-sm text-[#52605C] leading-relaxed">
+                          <div className="px-4 pb-4 text-xs sm:text-sm text-[#52605C] leading-relaxed">
                             {faq.answer}
                           </div>
                         )}
@@ -262,6 +289,17 @@ export const CentersOfExcellence: React.FC<CentersOfExcellenceProps> = ({
                   })}
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setModalOpen(false);
+                  onBookDepartment(activeDept.id, activeDoctor.id);
+                }}
+                className="w-full py-3.5 rounded-full bg-[#D95D39] hover:bg-[#C24E2B] text-white font-bold text-sm transition-colors cursor-pointer"
+              >
+                Book Appointment with {activeDoctor.name}
+              </button>
             </div>
           </div>
         </div>
