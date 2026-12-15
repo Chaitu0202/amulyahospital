@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Noto Sans Telugu", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+
+  --color-clinical-teal: #0F3D3E;
+  --color-clinical-teal-dark: #0A2B2C;
+  --color-alabaster: #FAF9F6;
+  --color-sage-tint: #EBF3F0;
+  --color-terracotta: #D95D39;
+  --color-terracotta-hover: #C24E2B;
+  --color-crimson: #DC2626;
+  --color-charcoal: #1A2421;
+  --color-slate-muted: #52605C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: #FAF9F6;
+    color: #1A2421;
+    scroll-padding-top: 96px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.clinical-border {
+  border: 1px solid rgba(15, 61, 62, 0.12);
+}
+
+.clinical-divider {
+  border-color: rgba(15, 61, 62, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
