@@ -24,23 +24,22 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ langua
   return (
     <section
       id="testimonials"
-      className="py-16 sm:py-24 bg-white border-t border-[#0F3D3E]/12"
+      className="py-14 sm:py-24 bg-white border-t border-[#0F3D3E]/12"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Exact 4S Centered Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EBF3F0] text-[#0F3D3E] text-xs font-bold uppercase tracking-wider mb-3">
             <Star className="w-4 h-4 fill-[#D95D39] text-[#D95D39]" />
             <span>{t.storiesBadge}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1A2421] font-heading">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#1A2421] font-heading">
             {t.storiesTitle}
           </h2>
-          <p className="mt-3 text-base text-[#52605C]">{t.storiesSubtitle}</p>
+          <p className="mt-3 text-sm sm:text-base text-[#52605C]">{t.storiesSubtitle}</p>
         </div>
 
-        {/* Exact 4S Featured Review Carousel Box */}
-        <div className="bg-[#FAF9F6] rounded-3xl p-6 sm:p-10 border border-[#0F3D3E]/15 shadow-sm mb-10">
+        {/* Featured Review Carousel Box */}
+        <div className="bg-[#FAF9F6] rounded-3xl p-6 sm:p-10 border border-[#0F3D3E]/15 shadow-sm mb-8 sm:mb-10">
           <div className="space-y-6">
             <div className="flex items-center gap-1">
               {[...Array(5)].map((_, i) => (
@@ -55,7 +54,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ langua
               </span>
             </div>
 
-            <blockquote className="text-base sm:text-xl font-medium leading-relaxed text-[#1A2421] italic">
+            <blockquote className="text-base sm:text-xl font-medium leading-relaxed text-[#1A2421] italic min-h-[3.5rem]">
               “{featured.quote}”
             </blockquote>
 
@@ -64,10 +63,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ langua
                 <div className="font-bold text-base sm:text-lg text-[#1A2421] font-heading">
                   {featured.patientName}
                 </div>
-                <div className="flex items-center gap-2 text-xs text-[#52605C] mt-0.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#0F3D3E]" />
-                  <span>{featured.location}</span>
-                  <span>•</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#52605C] mt-0.5">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#0F3D3E]" />
+                    <span>{featured.location}</span>
+                  </span>
+                  <span aria-hidden="true">•</span>
                   <span className="text-[#0F3D3E] font-semibold">{featured.department}</span>
                 </div>
                 <div className="text-xs text-[#52605C] mt-1">
@@ -76,7 +77,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ langua
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={prevReview}
@@ -98,15 +99,16 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ langua
           </div>
         </div>
 
-        {/* Verified Reviews 4-Card Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+        {/* Equal-Height Verified Reviews 4-Card Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-12 sm:mb-14">
           {PATIENT_REVIEWS.map((review, idx) => (
-            <article
+            <button
               key={review.id}
+              type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`bg-white rounded-3xl p-5 border transition-all flex flex-col justify-between space-y-4 cursor-pointer ${
+              className={`bg-white rounded-3xl p-5 sm:p-6 border text-left transition-all flex flex-col justify-between gap-4 h-full cursor-pointer ${
                 idx === activeIdx
-                  ? 'border-[#0F3D3E] shadow-md'
+                  ? 'border-[#0F3D3E] shadow-md ring-1 ring-[#0F3D3E]/15'
                   : 'border-[#0F3D3E]/12 shadow-xs hover:shadow-md'
               }`}
             >
@@ -124,15 +126,15 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ langua
                   “{review.quote}”
                 </p>
               </div>
-              <div className="pt-3 border-t border-[#0F3D3E]/10 text-xs">
+              <div className="pt-3 border-t border-[#0F3D3E]/10 text-xs w-full">
                 <div className="font-bold text-[#1A2421] font-heading">{review.patientName}</div>
                 <div className="text-[#0F3D3E] font-semibold mt-0.5">{review.doctorName}</div>
               </div>
-            </article>
+            </button>
           ))}
         </div>
 
-        {/* Exact 4S Insurance & Cashless Strip */}
+        {/* Insurance & Cashless Strip */}
         <div className="bg-[#EBF3F0]/65 rounded-3xl p-6 sm:p-8 border border-[#0F3D3E]/15 text-center">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F3D3E] mb-2">
             <ShieldCheck className="w-4 h-4 text-[#D95D39]" />
@@ -149,7 +151,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ langua
             {INSURANCE_PARTNERS.map((partner) => (
               <div
                 key={partner}
-                className="bg-white p-3.5 rounded-2xl border border-[#0F3D3E]/12 shadow-2xs flex items-center justify-center text-xs font-bold text-[#1A2421] text-center"
+                className="bg-white p-3.5 rounded-2xl border border-[#0F3D3E]/12 shadow-2xs flex items-center justify-center text-xs font-bold text-[#1A2421] text-center min-h-[56px]"
               >
                 {partner}
               </div>
